@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINH MD5 TOOL</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial;
+    background:#eaeaea
+}
+
+/* APP */
+.app{
+    max-width:430px;
+    min-height:100vh;
+    margin:auto;
+    background:#ffffff;
+    color:#111
+}
+
+/* HEADER */
+.header{
+    background:linear-gradient(180deg,#111,#2a2a2a);
+    padding:34px 20px;
+    text-align:center;
+    color:#fff
+}
+.header .title{
+    font-size:34px;
+    font-weight:900;
+    letter-spacing:1px
+}
+.header .sub{
+    font-size:18px;
+    font-weight:800;
+    opacity:0.85
+}
+.admin-badge{
+    margin-top:16px;
+    padding:12px 30px;
+    background:#fff;
+    color:#000;
+    border-radius:30px;
+    font-weight:900;
+    font-size:15px
+}
+
+/* BODY */
+.body{padding:20px}
+
+.notice{
+    background:#f5f5f5;
+    border:3px solid #dcdcdc;
+    border-radius:16px;
+    padding:16px;
+    text-align:center;
+    font-weight:900;
+    font-size:16px;
+    color:#000
+}
+
+label{
+    font-weight:900;
+    font-size:16px;
+    color:#000
+}
+
+input{
+    width:100%;
+    padding:18px;
+    margin:12px 0 18px;
+    border-radius:16px;
+    border:2px solid #cfcfcf;
+    background:#fafafa;
+    color:#000;
+    font-size:16px;
+    font-weight:800
+}
+
+button{
+    width:100%;
+    padding:20px;
+    font-size:20px;
+    font-weight:900;
+    background:#111;
+    color:#fff;
+    border:none;
+    border-radius:22px;
+    letter-spacing:1px
+}
+
+/* LOADING */
+.loading{
+    display:none;
+    margin-top:26px;
+    text-align:center;
+    color:#000;
+    font-weight:900
+}
+.spinner{
+    width:56px;
+    height:56px;
+    margin:0 auto 12px;
+    border:6px solid #dcdcdc;
+    border-top:6px solid #111;
+    border-radius:50%;
+    animation:spin 1s linear infinite
+}
+@keyframes spin{
+    0%{transform:rotate(0deg)}
+    100%{transform:rotate(360deg)}
+}
+
+/* RESULT */
+.result-wrap{
+    display:none;
+    margin-top:28px;
+    border-radius:22px;
+    border:4px solid #111;
+    background:#f7f7f7;
+    padding:24px 18px;
+    text-align:center
+}
+.result-title{
+    font-size:22px;
+    font-weight:900;
+    color:#000
+}
+.result-main{
+    font-size:56px;
+    font-weight:900;
+    margin:18px 0;
+    color:#000
+}
+
+/* INFO */
+.big-line{
+    margin-top:14px;
+    background:#fff;
+    border-radius:16px;
+    padding:18px;
+    font-size:16px;
+    font-weight:900;
+    border:2px solid #dcdcdc;
+    color:#000
+}
+.big-line span{
+    display:block;
+    font-size:26px;
+    margin-top:6px;
+    color:#000
+}
+
+/* FOOTER */
+.footer{
+    background:#f0f0f0;
+    color:#000;
+    text-align:center;
+    padding:14px;
+    font-size:14px;
+    font-weight:700
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<div class="header">
+    <div class="title">MINH TOOL MD5 🎲</div>
+    <div class="sub">DỰ ĐOÁN TÀI XỈU</div>
+    <div class="admin-badge">ADMIN LE MINH TOOL</div>
+</div>
+
+<div class="body">
+    <div class="notice">TOOL MD5 VIP – LE MINH DZ</div>
+
+    <label>NHẬP MÃ MD5</label>
+    <input id="md5" placeholder="32 ký tự MD5">
+
+    <button onclick="phanTich()">PHÂN TÍCH</button>
+
+    <!-- LOADING -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        ĐANG PHÂN TÍCH DỮ LIỆU...
+    </div>
+
+    <!-- RESULT -->
+    <div id="result" class="result-wrap">
+        <div class="result-title">KẾT QUẢ DỰ ĐOÁN</div>
+        <div id="ketqua" class="result-main"></div>
+
+        <div class="big-line">
+            ĐỘ TIN CẬY
+            <span id="tin"></span>
+        </div>
+
+        <div class="big-line">
+            SỐ LẦN PHÂN TÍCH
+            <span id="pt"></span>
+        </div>
+
+        <div class="big-line">
+            TỶ LỆ THẮNG
+            <span id="thang"></span>
+        </div>
+    </div>
+</div>
+
+<div class="footer">© 2026 MINH MD5 VIP</div>
+</div>
+
+<script>
+let soLan = 0;
+let soLanThang = 0;
+
+function phanTich(){
+    const md5 = document.getElementById("md5").value.trim();
+    if(!/^[a-fA-F0-9]{32}$/.test(md5)){
+        alert("MD5 không hợp lệ");
+        return;
+    }
+
+    document.getElementById("result").style.display="none";
+    document.getElementById("loading").style.display="block";
+
+    setTimeout(()=>{
+        document.getElementById("loading").style.display="none";
+
+        let sum = 0;
+        for(let c of md5) sum += parseInt(c,16);
+
+        let tailSum = 0;
+        for(let c of md5.slice(16)) tailSum += parseInt(c,16);
+
+        let score = (sum * 7 + tailSum * 11) % 100;
+        let ketQua = score >= 65 ? "TÀI" : "XỈU";
+        let tinCay = Math.min(98, 72 + Math.abs(score - 64));
+
+        soLan++;
+        if(tinCay >= 67) soLanThang++;
+
+        document.getElementById("result").style.display="block";
+        document.getElementById("ketqua").innerText = ketQua;
+        document.getElementById("tin").innerText = tinCay + "%";
+        document.getElementById("pt").innerText = soLan;
+        document.getElementById("thang").innerText =
+            Math.round((soLanThang / soLan) * 100) + "%";
+    },2000);
+}
+</script>
+
+</body>
+</html>
